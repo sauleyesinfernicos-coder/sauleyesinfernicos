@@ -1,0 +1,35 @@
+{
+  "name": "Favorites Hub - PS5 Style Bookmarks",
+  "short_name": "Favorites Hub",
+  "description": "A beautiful PlayStation 5 inspired favorites/bookmarks manager with profile support",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0070D1",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Add Favorite",
+      "url": "/?action=add",
+      "description": "Add a new favorite"
+    }
+  ]
+}

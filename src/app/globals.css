@@ -1,0 +1,355 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* PlayStation 5 Theme Variables */
+:root {
+  /* PS5 Colors - Light Mode */
+  --ps-blue: #0070D1;
+  --ps-blue-light: #00D4FF;
+  --ps-blue-glow: rgba(0, 112, 209, 0.5);
+  --ps-dark: #0a0a0f;
+  --ps-dark-lighter: #1a1a2e;
+  --ps-gray: #2a2a3e;
+  --ps-white: #ffffff;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  
+  /* Category Colors */
+  --cat-gaming: #0070D1;
+  --cat-social: #E91E63;
+  --cat-work: #FF9800;
+  --cat-entertainment: #9C27B0;
+  --cat-education: #4CAF50;
+  --cat-shopping: #F44336;
+  --cat-music: #00BCD4;
+  --cat-others: #607D8B;
+  
+  /* Standard Theme */
+  --radius: 0.625rem;
+  --background: #f0f4f8;
+  --foreground: #0a0a0f;
+  --card: rgba(255, 255, 255, 0.9);
+  --card-foreground: #0a0a0f;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0f;
+  --primary: #0070D1;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0a0a0f;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #00D4FF;
+  --accent-foreground: #0a0a0f;
+  --destructive: #ef4444;
+  --border: rgba(0, 112, 209, 0.2);
+  --input: rgba(0, 112, 209, 0.1);
+  --ring: #0070D1;
+}
+
+.dark {
+  /* PS5 Colors - Dark Mode */
+  --ps-blue: #0070D1;
+  --ps-blue-light: #00D4FF;
+  --ps-blue-glow: rgba(0, 212, 255, 0.4);
+  --ps-dark: #0a0a0f;
+  --ps-dark-lighter: #1a1a2e;
+  --ps-gray: #2a2a3e;
+  --ps-white: #ffffff;
+  
+  /* Glassmorphism Dark */
+  --glass-bg: rgba(26, 26, 46, 0.8);
+  --glass-border: rgba(0, 212, 255, 0.2);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  
+  /* Standard Theme Dark */
+  --background: #0a0a0f;
+  --foreground: #ffffff;
+  --card: rgba(26, 26, 46, 0.9);
+  --card-foreground: #ffffff;
+  --popover: #1a1a2e;
+  --popover-foreground: #ffffff;
+  --primary: #00D4FF;
+  --primary-foreground: #0a0a0f;
+  --secondary: #2a2a3e;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a2e;
+  --muted-foreground: #94a3b8;
+  --accent: #0070D1;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: rgba(0, 212, 255, 0.2);
+  --input: rgba(0, 212, 255, 0.1);
+  --ring: #00D4FF;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--ps-blue);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ps-blue-light);
+  }
+}
+
+/* PS5 Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--ps-blue-glow), 0 0 40px var(--ps-blue-glow);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--ps-blue-glow), 0 0 80px var(--ps-blue-glow);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(100px);
+    opacity: 0;
+  }
+}
+
+@keyframes card-hover {
+  0% {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(5deg) scale(1.05);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .ps-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  
+  .ps-glow {
+    box-shadow: 0 0 20px var(--ps-blue-glow), 0 0 40px var(--ps-blue-glow);
+  }
+  
+  .ps-gradient {
+    background: linear-gradient(135deg, var(--ps-blue) 0%, var(--ps-blue-light) 100%);
+  }
+  
+  .ps-gradient-animated {
+    background: linear-gradient(270deg, var(--ps-blue), var(--ps-blue-light), var(--ps-blue));
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out forwards;
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
+  }
+  
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  /* Hide scrollbar for carousel */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* PS5 Card 3D Effect */
+  .ps-card-3d {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  
+  .ps-card-3d:hover {
+    transform: perspective(1000px) rotateY(3deg) rotateX(2deg) scale(1.02);
+    box-shadow: 0 25px 50px -12px rgba(0, 112, 209, 0.3);
+  }
+  
+  /* Text Gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--ps-blue) 0%, var(--ps-blue-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Particle Background */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--ps-blue-light);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: particle-float linear infinite;
+}
+
+/* Profile Avatar Glow */
+.profile-avatar {
+  position: relative;
+}
+
+.profile-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ps-blue), var(--ps-blue-light));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.profile-avatar:hover::before {
+  opacity: 1;
+}
+
+/* Theme Transition */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
